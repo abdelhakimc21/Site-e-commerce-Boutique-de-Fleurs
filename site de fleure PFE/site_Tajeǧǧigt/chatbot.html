@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Interactif</title>
+
+</head>
+
+<body>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        /* Style de l'icône du chatbot */
+        #chatbot-icon {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            cursor: pointer;
+        }
+
+        #chatbot-icon img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #e84393;
+        }
+
+        /* Style de la boîte de dialogue */
+        #chatbox {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            width: 300px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+        }
+
+        #chatbox.hidden {
+            display: none;
+        }
+
+        #chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background-color: #e84393;
+            color: white;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+
+        #chat-header h3 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        #close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        #chat-window {
+            flex: 1;
+            padding: 10px;
+            overflow-y: auto;
+            border-bottom: 1px solid #ddd;
+        }
+
+        #chat-input {
+            display: flex;
+            padding: 10px;
+            gap: 10px;
+
+        }
+
+        #user-input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ffd6eb;
+            border-radius: 5px;
+
+        }
+
+        #send-btn {
+            padding: 10px 20px;
+            background-color: #e84393;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #send-btn:hover {
+            background-color: #e84393;
+        }
+
+        .message {
+            margin-bottom: 10px;
+            padding: 10px;
+            font-size: 1.5rem;
+
+        }
+
+        .bot-message {
+            background-color: #e1f5fe;
+            align-self: flex-start;
+            border-radius: 0px 30px 30px 30px;
+            font-size: 1.5rem;
+        }
+
+        .user-message {
+            background-color: #ffddf8;
+            align-self: flex-end;
+            text-align: right;
+            border-radius: 20px 20px 0px 20px;
+            font-size: 1.5rem;
+        }
+
+        #chat-window {
+            flex: 1;
+            padding: 20px;
+
+            /* Activer la barre de défilement verticale */
+            border-bottom: 1px solid #ddd;
+            max-height: 300px;
+            /* Hauteur maximale pour déclencher la barre de défilement */
+        }
+
+        /* Style de la barre de défilement */
+        #chat-window::-webkit-scrollbar {
+            width: 8px;
+            /* Largeur de la barre de défilement */
+        }
+
+        #chat-window::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            /* Couleur de fond de la piste */
+            border-radius: 4px;
+        }
+
+        #chat-window::-webkit-scrollbar-thumb {
+            background: #f561bc;
+            /* Couleur de la barre de défilement */
+            border-radius: 4px;
+        }
+
+        @media (max-width: 600px) {
+            #chatbox {
+                width: 90vw;
+                /* largeur proche de la largeur écran */
+                bottom: 80px;
+                /* un peu d’espace en bas */
+                right: 5vw;
+                /* marges latérales */
+                max-height: 60vh;
+                /* hauteur max adaptée */
+                border-radius: 10px;
+                box-shadow: 0 0 15px rgba(232, 67, 147, 0.7);
+                font-size: 1.2rem;
+                /* texte un peu plus petit */
+            }
+
+            #chat-header h3 {
+                font-size: 1.2rem;
+            }
+
+            #chat-window {
+                max-height: 40vh;
+                /* réduire la hauteur du chat pour mobile */
+                padding: 10px;
+                font-size: 1.1rem;
+            }
+
+            #chat-input {
+                padding: 8px;
+                gap: 8px;
+            }
+
+            #user-input {
+                font-size: 1rem;
+                padding: 8px;
+            }
+
+            #send-btn {
+                padding: 8px 15px;
+                font-size: 1rem;
+            }
+
+            #chatbot-icon img {
+                width: 50px;
+                height: 50px;
+            }
+        }
+
+        #chat-window::-webkit-scrollbar-thumb:hover {
+            background: #555;
+            /* Couleur de la barre de défilement au survol */
+        }
+    </style>
+    <!-- Image du chatbot -->
+
+    <div id="chatbot-icon">
+        <img src="https://i.pinimg.com/736x/82/0b/d1/820bd14b07e1d06e58fd42f9f717c1ce.jpg" alt="Chatbot Icon">
+    </div>
+
+
+    <!-- Boîte de dialogue du chatbot -->
+    <div id="chatbox" class="hidden">
+        <div id="chat-header">
+            <h3>Chatbot</h3>
+            <button id="close-btn">×</button>
+        </div>
+        <div id="chat-window"></div>
+        <div id="chat-input">
+            <input type="text" id="user-input" placeholder="Tapez votre message...">
+            <button id="send-btn">Envoyer</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const chatbotIcon = document.getElementById('chatbot-icon');
+            const chatbox = document.getElementById('chatbox');
+            const closeBtn = document.getElementById('close-btn');
+            const chatWindow = document.getElementById('chat-window');
+            const userInput = document.getElementById('user-input');
+            const sendBtn = document.getElementById('send-btn');
+
+            // Questions du chatbot
+            const questions = [
+                "Bienvenue! pour quelle occasion souhaitez-vous un bouquet ? (ex: anniversaire, mariage, cadeaux)",
+                "Quelles sont les couleurs  que vous préférez ? (ex: rouge, blanc, rose, jaune)",
+                "Quel est votre budget approximatif ? (ex: entre 1000da et 2000da , 3000da, 4000da, plus de 4000 da )",
+                "Avez-vous des fleurs préférées ? (ex: roses, tulipes, lys, tournesols)"
+            ];
+
+            // Réponses de l'utilisateur
+            let userResponses = [];
+            let currentQuestionIndex = 0;
+
+            // Afficher la boîte de dialogue lorsque l'icône du chatbot est cliquée
+            chatbotIcon.addEventListener('click', function () {
+                chatbox.classList.remove('hidden');
+                if (currentQuestionIndex === 0) {
+                    appendMessage(questions[currentQuestionIndex], 'bot');
+                }
+            });
+
+            // Masquer la boîte de dialogue lorsque le bouton de fermeture est cliqué
+            closeBtn.addEventListener('click', function () {
+                chatbox.classList.add('hidden');
+            });
+
+            // Envoyer un message
+            sendBtn.addEventListener('click', function () {
+                const userMessage = userInput.value.trim();
+                if (userMessage) {
+                    appendMessage(userMessage, 'user');
+                    userResponses.push(userMessage);
+                    currentQuestionIndex++;
+
+                    if (currentQuestionIndex < questions.length) {
+                        // Afficher la prochaine question
+                        setTimeout(() => {
+                            appendMessage(questions[currentQuestionIndex], 'bot');
+                        }, 500);
+                    } else {
+                        // Proposer des bouquets personnalisés
+                        setTimeout(() => {
+                            proposeBouquets();
+                        }, 500);
+                    }
+
+                    userInput.value = '';
+                }
+            });
+
+            // Ajouter un message dans la fenêtre de chat
+            function appendMessage(message, sender) {
+                const messageElement = document.createElement('div');
+                messageElement.classList.add('message', `${sender}-message`);
+                messageElement.textContent = message;
+                chatWindow.appendChild(messageElement);
+                chatWindow.scrollTop = chatWindow.scrollHeight;
+            }
+
+            // Proposer des bouquets personnalisés
+            function proposeBouquets() {
+                const occasion = userResponses[0];
+                const couleurs = userResponses[1];
+                const budget = userResponses[2];
+                const fleursPreferees = userResponses[3];
+
+                let bouquetProposals = [];
+
+                // Exemples de bouquets
+                if (occasion.includes('anniversaire') && couleurs.includes('rouge')) {
+                    bouquetProposals.push("Bouquet 'Passion éternelle' : Roses rouges , 3000 da");
+                }
+                else {
+                    if (occasion.includes('mariage') && couleurs.includes('blanc')) {
+                        bouquetProposals.push("Bouquet 'Elégance passionnée' : Lys blanche, 4000 da");
+                    }
+                }
+                if (occasion.includes('mariage')) {
+                    bouquetProposals.push("Bouquet 'glowy' : tulipes blanche, 4500 da");
+                }
+                if (occasion.includes('cadeaux')) {
+                    bouquetProposals.push("Bouquet 'Rayon de soleil' : tulipes jaune, 4100 da");
+                }
+                if (couleurs.includes('jaune')) {
+                    bouquetProposals.push("Bouquet 'Soleil d'or' : tournesols, 5100 da");
+                }
+
+                // Afficher les propositions
+                if (bouquetProposals.length > 0) {
+                    appendMessage("Voici quelques propositions de bouquets pour vous :", 'bot');
+                    bouquetProposals.forEach(proposal => {
+                        appendMessage(proposal, 'bot');
+                    });
+                } else {
+                    appendMessage("Je n'ai pas trouvé de bouquets correspondant à vos critères. Pouvez-vous préciser ?", 'bot');
+                }
+            }
+        });
+        function appendMessage(message, sender) {
+            const messageElement = document.createElement('div');
+            messageElement.classList.add('message', `${sender}-message`);
+            messageElement.textContent = message;
+            chatWindow.appendChild(messageElement);
+            chatWindow.scrollBottom = chatWindow.scrollHeight; // Faire défiler vers le bas
+        }
+    </script>
+</body>
+
+</html>

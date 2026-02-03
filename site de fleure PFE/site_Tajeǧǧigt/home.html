@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <!-- Section Nos Valeurs -->
+    <section id="valeurs">
+        <div class="container">
+
+            <div class="valeurs-grid">
+                <div class="valeur-card">
+                    <h3>🌱 Éco-responsable</h3>
+                    <p>Nous utilisons des fleurs locales et des emballages recyclables.</p>
+                </div>
+                <div class="valeur-card">
+                    <h3>💐 Fraîcheur garantie</h3>
+                    <p>Nos fleurs sont cueillies le jour même de la commande.</p>
+                </div>
+                <div class="valeur-card">
+                    <h3>📍Livraison Rapide et Fiable</h3>
+                    <p>nous engageons à offrir un service de livraison rapide, fiable pour toutes vos
+                        commandes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <style>
+        /* Reset CSS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+
+        /* Section Hero */
+        #hero {
+
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        #hero h2 {
+            font-size: 5.5rem;
+            margin-bottom: 1rem;
+        }
+
+        #hero p {
+            font-size: 3.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            background: #FFC107;
+            color: #333;
+            padding: 0.75rem 1.5rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        /* Section Valeurs */
+        #valeurs {
+            background: #f9f9f9;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        #valeurs h2 {
+            margin-bottom: 2rem;
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .valeurs-grid {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+
+        }
+
+        .valeur-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 1.5rem;
+            width: 30%;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .valeur-card h3 p {
+            font-size: 3rem;
+        }
+
+        /* Pied de page */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 1rem 0;
+        }
+
+        /* Section Abonnement */
+        #abonnement {
+            padding: 3rem 0;
+            text-align: center;
+            background: #fff;
+        }
+
+        #abonnement h2 {
+            margin-bottom: 1rem;
+        }
+
+        #abonnement p {
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        .abonnement-grid {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .abonnement-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 2rem;
+            width: 300px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .abonnement-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .abonnement-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            color: #4CAF50;
+        }
+
+        .abonnement-card .price {
+            font-size: 1.75rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 1.5rem;
+        }
+
+        .abonnement-card ul {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+
+        .abonnement-card ul li {
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .abonnement-card ul li::before {
+            content: "✔️";
+            margin-right: 0.5rem;
+            color: #4CAF50;
+        }
+
+        .abonnement-card .btn {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        .abonnement-card .btn:hover {
+            background: #45a049;
+        }
+    </style>
+    <script>
+        // Exemple d'interaction : Ajouter un effet de survol aux boutons
+        const buttons = document.querySelectorAll('.btn');
+        buttons.forEach(button => {
+            button.addEventListener('mouseover', () => {
+                button.style.transform = 'scale(1.05)';
+            });
+            button.addEventListener('mouseout', () => {
+                button.style.transform = 'scale(1)';
+            });
+        });
+        // Gestion des abonnements
+        const abonnementButtons = document.querySelectorAll('.abonnement-card .btn');
+        abonnementButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault(); // Empêche le lien de rediriger
+                const abonnementType = button.parentElement.querySelector('h3').textContent;
+                alert(`Merci ! Vous avez choisi l'abonnement : ${abonnementType}`);
+                // Ici, tu pourrais rediriger vers une page de paiement ou un formulaire
+            });
+        });
+    </script>
+</body>
+
+</html>
